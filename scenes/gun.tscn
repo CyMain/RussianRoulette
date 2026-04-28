@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cj0mmg4phtvo7"]
+
+[ext_resource type="Script" uid="uid://bk1mede5v5fta" path="res://scripts/gun.gd" id="1_x77fm"]
+
+[sub_resource type="Gradient" id="Gradient_k27wv"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x77fm"]
+gradient = SubResource("Gradient_k27wv")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_og67c"]
+size = Vector2(202, 167)
+
+[node name="Gun" type="StaticBody2D" unique_id=1734403548]
+script = ExtResource("1_x77fm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1088051945]
+texture = SubResource("GradientTexture2D_x77fm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1587682704]
+position = Vector2(-1, -0.5)
+shape = SubResource("RectangleShape2D_og67c")

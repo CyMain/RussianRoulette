@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://3gpnoab2s1oj"]
+
+[ext_resource type="Script" uid="uid://dvxarb8ak2dqm" path="res://scripts/main_game.gd" id="1_s3esy"]
+[ext_resource type="PackedScene" uid="uid://ygjehwml34q7" path="res://scenes/player_1.tscn" id="2_d2op2"]
+[ext_resource type="PackedScene" uid="uid://dgtg4gbh0q8xa" path="res://scenes/player_2.tscn" id="3_0rdsr"]
+[ext_resource type="PackedScene" uid="uid://cj0mmg4phtvo7" path="res://scenes/gun.tscn" id="4_0rdsr"]
+
+[node name="MainGame" type="Node" unique_id=108749140]
+script = ExtResource("1_s3esy")
+
+[node name="Player1" parent="." unique_id=237182452 instance=ExtResource("2_d2op2")]
+position = Vector2(0, 146)
+
+[node name="Player2" parent="." unique_id=643300424 instance=ExtResource("3_0rdsr")]
+position = Vector2(-1, -169)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=204664024]
+position = Vector2(-3, -26)
+
+[node name="Gun" parent="." unique_id=1734403548 instance=ExtResource("4_0rdsr")]
+position = Vector2(-4, -12)
+
+[node name="ResultsLabel" type="Label" parent="." unique_id=1521631299]
+offset_left = 119.0
+offset_top = -27.0
+offset_right = 346.0
+offset_bottom = -4.0
+text = "..."
+
+[connection signal="shoot" from="." to="." method="_on_shoot"]
+[connection signal="turn_change" from="." to="." method="_on_turn_change"]

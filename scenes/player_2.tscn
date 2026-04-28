@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dgtg4gbh0q8xa"]
+
+[ext_resource type="PackedScene" uid="uid://be0qajebxfqnr" path="res://scenes/player.tscn" id="1_l6tho"]
+[ext_resource type="Script" uid="uid://ctj0ckpep8p3l" path="res://scripts/player_2.gd" id="1_yjax8"]
+[ext_resource type="Script" uid="uid://b4lk6eqll4wg5" path="res://scripts/p_2_button.gd" id="3_oc1kf"]
+
+[node name="Player2" type="Node2D" unique_id=643300424]
+script = ExtResource("1_yjax8")
+
+[node name="Player" parent="." unique_id=1546411222 instance=ExtResource("1_l6tho")]
+position = Vector2(1, -2)
+
+[node name="P2Button" type="Button" parent="." unique_id=1122230166]
+offset_left = -157.0
+offset_top = -168.0
+offset_right = 155.0
+offset_bottom = -71.0
+text = "DO P2 TURN
+"
+script = ExtResource("3_oc1kf")
+
+[connection signal="shoot_ded" from="." to="." method="_on_shoot_ded"]
+[connection signal="pressed" from="P2Button" to="." method="_on_p_2_button_pressed"]
